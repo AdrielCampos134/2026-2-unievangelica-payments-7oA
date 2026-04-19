@@ -28,34 +28,89 @@ def test_aplicar_juros_atraso():
     resultado_sem_atraso = aplicar_juros_atraso(valor_pago, dias_ok)
     
     # Assert
-    # TODO: Corrigir o erro matemático abaixo (Juros simples de 1% ao dia)
-    # 100 + (100 * 0.01 * 5) deveria ser 105.0, não 150.0
-    assert resultado_com_atraso == 150.0   # BUG INTENCIONAL
+    # Cálculo correto: 100 + (100 * 0.01 * 5) = 100 + 5 = 105.0
+    assert resultado_com_atraso == 105.0
     assert resultado_sem_atraso == 100.0
 
-def test_validar_metodo_pagamento():
-    """
-    MISSÃO: Implementar testes para validar_metodo_pagamento.
-    Use a estrutura AAA (Arrange, Act, Assert).
-    Dica: Teste pelo menos um método aceito (ex: 'pix') e um rejeitado (ex: 'cheque').
-    """
+def test_validar_metodo_pagamento_cartao_credito():
     # Arrange
+    metodo = "cartao_credito"
     
     # Act
+    resultado = validar_metodo_pagamento(metodo)
     
     # Assert
-    pass
+    assert resultado == True
 
-def test_processar_reembolso():
-    """
-    MISSÃO: Implementar testes para processar_reembolso.
-    Use a estrutura AAA (Arrange, Act, Assert).
-    Dica: Teste o cenário de reembolso válido e o cenário de erro (-1).
-    BÔNUS: Teste o valor limite (reembolso == valor_pago).
-    """
+def test_validar_metodo_pagamento_cartao_debito():
     # Arrange
+    metodo = "cartao_debito"
     
     # Act
+    resultado = validar_metodo_pagamento(metodo)
     
     # Assert
-    pass
+    assert resultado == True
+
+def test_validar_metodo_pagamento_pix():
+    # Arrange
+    metodo = "pix"
+    
+    # Act
+    resultado = validar_metodo_pagamento(metodo)
+    
+    # Assert
+    assert resultado == True
+
+def test_validar_metodo_pagamento_invalido():
+    # Arrange
+    metodo = "boleto_fax"
+    
+    # Act
+    resultado = validar_metodo_pagamento(metodo)
+    
+    # Assert
+    assert resultado == False
+
+def test_validar_metodo_pagamento_vazio():
+    # Arrange
+    metodo = ""
+    
+    # Act
+    resultado = validar_metodo_pagamento(metodo)
+    
+    # Assert
+    assert resultado == False
+
+def test_processar_reembolso_valor_exato():
+    # Arrange
+    valor_pago = 200
+    valor_reembolso = 200  # Caso de Valor Limite
+    
+    # Act
+    resultado = processar_reembolso(valor_pago, valor_reembolso)
+    
+    # Assert
+    assert resultado == 0
+
+def test_processar_reembolso_valor_ultrapassado():
+    # Arrange
+    valor_pago = 200
+    valor_reembolso = 201  # Caso de Valor Limite
+    
+    # Act
+    resultado = processar_reembolso(valor_pago, valor_reembolso)
+    
+    # Assert
+    assert resultado == -1
+
+def test_processar_reembolso_valor_valido():
+    # Arrange
+    valor_pago = 100
+    valor_reembolso = 30
+    
+    # Act
+    resultado = processar_reembolso(valor_pago, valor_reembolso)
+    
+    # Assert
+    assert resultado == 70
